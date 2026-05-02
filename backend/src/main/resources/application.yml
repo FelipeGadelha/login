@@ -1,0 +1,43 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: login-api
+
+  datasource:
+    url: jdbc:h2:mem:logindb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+    database-platform: org.hibernate.dialect.H2Dialect
+
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+#            client-id: ${GOOGLE_CLIENT_ID:your-google-client-id}
+#            client-secret: ${GOOGLE_CLIENT_SECRET:your-google-client-secret}
+            scope: openid, profile, email
+            redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:minha-chave-secreta-super-segura-para-jwt-256-bits-no-minimo!!}
+    expiration-ms: 86400000  # 24 horas
+  cors:
+    allowed-origins: http://localhost:3000

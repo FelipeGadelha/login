@@ -1,0 +1,31 @@
+# Java / Spring Boot
+.gradle
+build/
+!gradle/wrapper/gradle-wrapper.jar
+!gradle/wrapper/gradle-wrapper.properties
+bin/
+out/
+.settings/
+.classpath
+.project
+.factorypath
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+dist/
+build/
+.env*.local
+.vercel
+*.log
+
+# IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+*.DS_Store
+
+# Git
+.git/
